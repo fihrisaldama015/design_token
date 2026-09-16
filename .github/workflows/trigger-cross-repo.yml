@@ -12,6 +12,10 @@ env:
 
 jobs:
   sync:
+    # Paused while the design-tokens package prototype work is in progress
+    # (feature/design-tokens-package-prototype) - re-enable by removing this
+    # line once that work is ready to rejoin the normal token-update flow.
+    if: false
     runs-on: ubuntu-latest
     steps:
       - name: Check destination token is set
