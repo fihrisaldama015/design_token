@@ -1,0 +1,16 @@
+{
+  "name": "@bluesilo/design-tokens",
+  "version": "0.1.0-prototype",
+  "private": true,
+  "description": "Design token source (Figma export) and multi-platform build for BlueSilo apps. Prototype - name/scope/registry TBD at syncup.",
+  "type": "commonjs",
+  "main": "src/core.js",
+  "files": [
+    "src",
+    "bin",
+    "design_token.json"
+  ],
+  "scripts": {
+    "build": "node bin/build.js"
+  }
+}
