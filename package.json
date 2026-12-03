@@ -4,7 +4,7 @@
   "private": true,
   "description": "Compiled design tokens for Web, iOS, and Android from Figma/Tokens Studio",
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test test/*.test.js",
     "build": "node bin/build.js",
     "prepare-sync": "node bin/prepare.js"
   },
