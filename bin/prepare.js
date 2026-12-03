@@ -12,6 +12,7 @@ function parseArgs(argv) {
     out: "design_token.json",
     changelog: "CHANGELOG.md",
     currentTag: undefined,
+    skill: false,
   };
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === "--incoming" && argv[i + 1]) args.incoming = argv[++i];
@@ -19,6 +20,7 @@ function parseArgs(argv) {
     else if (argv[i] === "--out" && argv[i + 1]) args.out = argv[++i];
     else if (argv[i] === "--changelog" && argv[i + 1]) args.changelog = argv[++i];
     else if (argv[i] === "--current-tag" && argv[i + 1]) args.currentTag = argv[++i];
+    else if (argv[i] === "--skill" && argv[i + 1]) args.skill = argv[++i] === "true";
   }
   return args;
 }
@@ -57,15 +59,19 @@ function main() {
     ? JSON.parse(fs.readFileSync(args.current, "utf8"))
     : null;
 
-  if (current) {
+  if (current && !args.skill) {
     const cmp = compareExports(current, incoming);
     if (cmp === "older") {
       console.error("Incoming export is older than current design_token.json");
       process.exit(2);
     }
+    if (cmp === "same") {
+      console.log(JSON.stringify({ status: "same", version: null, bump: null }));
+      return;
+    }
   }
 
-  const merged = current ? mergeExport(current, incoming) : incoming;
+  const merged = current && !args.skill ? mergeExport(current, incoming) : incoming;
   const diff = current
     ? classifyChange(current, merged)
     : { bump: "major", added: [], changed: [], removed: [] };
@@ -80,9 +86,10 @@ function main() {
     prependChangelog(args.changelog, changelogEntry(version, diff, dateIso));
   }
 
+  const status = args.skill ? "skill" : version ? "updated" : "unchanged";
   console.log(
     JSON.stringify({
-      status: version ? "updated" : "unchanged",
+      status,
       version,
       bump: diff.bump,
       added: diff.added.length,

@@ -1,9 +1,10 @@
 name: Notify Lark on token update
 
+# Disabled on push: the Lark notification now comes from the swt-fe `dev`
+# pipeline (scripts/notifyTokenChanges.js) after the token PR is merged.
+# Kept as a manual-only workflow so projects without that pipeline can reuse it.
 on:
-  push:
-    branches:
-      - "**"
+  workflow_dispatch:
 
 jobs:
   notify:

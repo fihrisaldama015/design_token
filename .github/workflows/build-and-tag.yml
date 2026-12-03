@@ -1,0 +1,142 @@
+name: Build, tag, and trigger consumer on token update
+
+on:
+  push:
+    paths:
+      - design_token.json
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-tag:
+    if: >-
+      github.actor != 'design-token-bot' &&
+      !startsWith(github.event.head_commit.message, 'chore(tokens):')
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.prep.outputs.version }}
+      is_skill: ${{ steps.prep.outputs.is_skill }}
+      commit_sha: ${{ steps.commit.outputs.sha }}
+
+    steps:
+      - name: Checkout repository with full history and tags
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Prepare and merge incoming export
+        id: prep
+        run: |
+          HEAD_MSG=$(git log -1 --pretty=%B)
+          IS_SKILL="false"
+          if printf '%s' "$HEAD_MSG" | grep -q '^tokens(skill):'; then
+            IS_SKILL="true"
+          fi
+          echo "is_skill=$IS_SKILL" >> "$GITHUB_OUTPUT"
+
+          PREV_FILE="/tmp/prev_design_token.json"
+          INCOMING_FILE="/tmp/incoming_design_token.json"
+          cp design_token.json "$INCOMING_FILE"
+
+          if git show HEAD~1:design_token.json > "$PREV_FILE" 2>/dev/null; then
+            CURRENT_ARG="$PREV_FILE"
+          else
+            rm -f "$PREV_FILE"
+            CURRENT_ARG="/tmp/nonexistent_prev.json"
+          fi
+
+          OUT=$(node bin/prepare.js \
+            --incoming "$INCOMING_FILE" \
+            --current "$CURRENT_ARG" \
+            --out design_token.json \
+            --changelog CHANGELOG.md \
+            --skill "$IS_SKILL")
+          echo "$OUT"
+
+          STATUS=$(printf '%s' "$OUT" | jq -r '.status')
+          VERSION=$(printf '%s' "$OUT" | jq -r '.version // ""')
+          echo "status=$STATUS" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+          if [ "$STATUS" = "same" ] || [ "$STATUS" = "older" ]; then
+            echo "Stopping: export is $STATUS."
+          fi
+
+      - name: Build platform artifacts
+        if: steps.prep.outputs.version != ''
+        run: node bin/build.js --input design_token.json --out-dir dist
+
+      - name: Commit dist, changelog, and tag version
+        id: commit
+        if: steps.prep.outputs.version != ''
+        run: |
+          VERSION="${{ steps.prep.outputs.version }}"
+          IS_SKILL="${{ steps.prep.outputs.is_skill }}"
+
+          git config user.name "design-token-bot"
+          git config user.email "design-token-bot@users.noreply.github.com"
+
+          git add design_token.json dist CHANGELOG.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          else
+            NOTE=""
+            if [ "$IS_SKILL" = "false" ]; then
+              NOTE=$'\n\nNote: styles not refreshed (plain export)'
+            fi
+            git commit -m "chore(tokens): v${VERSION}${NOTE}"
+            git tag -a "v${VERSION}" -m "v${VERSION}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+            git push origin "v${VERSION}"
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Trigger consumer pipeline
+        if: >-
+          steps.prep.outputs.version != '' &&
+          steps.prep.outputs.is_skill == 'false' &&
+          env.BITBUCKET_ACCESS_TOKEN != '' &&
+          vars.BITBUCKET_WORKSPACE != '' &&
+          vars.BITBUCKET_REPO != '' &&
+          vars.BITBUCKET_REF != '' &&
+          vars.BITBUCKET_PIPELINE != ''
+        env:
+          BITBUCKET_ACCESS_TOKEN: ${{ secrets.BITBUCKET_ACCESS_TOKEN }}
+        run: |
+          PAYLOAD=$(jq -n \
+            --arg ref "${{ vars.BITBUCKET_REF }}" \
+            --arg pipe "${{ vars.BITBUCKET_PIPELINE }}" \
+            --arg token_ref "${{ steps.commit.outputs.sha }}" \
+            '{
+              target: {
+                type: "pipeline_ref_target",
+                ref_type: "branch",
+                ref_name: $ref,
+                selector: { type: "custom", pattern: $pipe }
+              },
+              variables: [
+                { key: "TOKEN_REF", value: $token_ref }
+              ]
+            }')
+
+          RESPONSE=$(curl -sS -w "\n%{http_code}" -X POST \
+            -H "Authorization: Bearer $BITBUCKET_ACCESS_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD" \
+            "https://api.bitbucket.org/2.0/repositories/${{ vars.BITBUCKET_WORKSPACE }}/${{ vars.BITBUCKET_REPO }}/pipelines/")
+
+          HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
+          BODY=$(echo "$RESPONSE" | sed '$d')
+          echo "$BODY"
+
+          if [ "$HTTP_CODE" -ge 300 ]; then
+            echo "Bitbucket returned HTTP $HTTP_CODE"
+            exit 1
+          fi
