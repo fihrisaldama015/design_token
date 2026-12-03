@@ -1,0 +1,14 @@
+{
+  "name": "@swt/design-tokens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compiled design tokens for Web, iOS, and Android from Figma/Tokens Studio",
+  "scripts": {
+    "test": "node --test test/",
+    "build": "node bin/build.js",
+    "prepare-sync": "node bin/prepare.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

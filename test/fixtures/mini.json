@@ -1,0 +1,124 @@
+{
+  "Color": {
+    "red": {
+      "500": { "$type": "color", "$value": "#ef4444" }
+    },
+    "gray": {
+      "900": { "$type": "color", "$value": "#111827" },
+      "100": { "$type": "color", "$value": "#f3f4f6" }
+    }
+  },
+  "+Theme": {
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "{Color.gray.900}",
+        "$extensions": {
+          "mode": {
+            "Light": "{Color.gray.900}",
+            "Dark": "{Color.gray.100}"
+          }
+        }
+      }
+    },
+    "spacing": {
+      "card": {
+        "$type": "dimension",
+        "$value": "{Spacing.space-4}",
+        "$extensions": {
+          "scopes": ["GAP"],
+          "mode": {
+            "Light": "{Spacing.space-4}",
+            "Dark": "{Spacing.space-4}"
+          }
+        }
+      }
+    }
+  },
+  "Spacing": {
+    "space-4": {
+      "$type": "dimension",
+      "$value": { "value": 16, "unit": "px" },
+      "$extensions": { "scopes": ["GAP"] }
+    },
+    "space-rem": {
+      "$type": "dimension",
+      "$value": { "value": 1.5, "unit": "rem" },
+      "$extensions": { "scopes": ["GAP"] }
+    }
+  },
+  "Sizing": {
+    "size-10": {
+      "$type": "dimension",
+      "$value": { "value": 40, "unit": "px" },
+      "$extensions": { "scopes": ["WIDTH_HEIGHT"] }
+    }
+  },
+  "Breakpoints": {
+    "md": {
+      "$type": "dimension",
+      "$value": { "value": 768, "unit": "px" },
+      "$extensions": { "scopes": ["WIDTH_HEIGHT"] }
+    }
+  },
+  "Border": {
+    "radius-md": {
+      "$type": "dimension",
+      "$value": { "value": 8, "unit": "px" },
+      "$extensions": { "scopes": ["CORNER_RADIUS"] }
+    },
+    "width-1": {
+      "$type": "dimension",
+      "$value": { "value": 1, "unit": "px" },
+      "$extensions": { "scopes": ["STROKE_FLOAT"] }
+    }
+  },
+  "Opacity": {
+    "opacity-50": {
+      "$type": "number",
+      "$value": 0.5,
+      "$extensions": { "scopes": ["OPACITY"] }
+    }
+  },
+  "Typography": {
+    "font-size-md": {
+      "$type": "dimension",
+      "$value": { "value": 16, "unit": "px" },
+      "$extensions": { "scopes": ["FONT_SIZE"] }
+    },
+    "font-weight-bold": {
+      "$type": "fontWeight",
+      "$value": 700,
+      "$extensions": { "scopes": ["FONT_WEIGHT"] }
+    },
+    "font-family-sans": {
+      "$type": "string",
+      "$value": "Inter",
+      "$extensions": { "scopes": ["FONT_FAMILY"] }
+    }
+  },
+  "Content": {
+    "label": {
+      "$type": "string",
+      "$value": "Submit",
+      "$extensions": { "scopes": ["TEXT_CONTENT"] }
+    },
+    "misc": {
+      "$type": "string",
+      "$value": "Anything",
+      "$extensions": { "scopes": ["ALL_SCOPES"] }
+    }
+  },
+  "Broken": {
+    "dangling": {
+      "$type": "dimension",
+      "$value": "{Spacing.does-not-exist}",
+      "$extensions": { "scopes": ["GAP"] }
+    }
+  },
+  "$extensions": {
+    "tokens-bruecke-meta": {
+      "createdAt": "2026-12-03T10:00:00.000Z"
+    }
+  }
+}
