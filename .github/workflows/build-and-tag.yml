@@ -8,6 +8,17 @@ on:
 permissions:
   contents: write
 
+# Where the consumer pipeline lives. The defaults are the SWT values, so only the
+# BITBUCKET_ACCESS_TOKEN secret has to be set. A repository variable with the same
+# name overrides a default (another project, or a moved repo).
+env:
+  # Set here (not on the step) because a step's `if` cannot see that step's own env.
+  BITBUCKET_ACCESS_TOKEN: ${{ secrets.BITBUCKET_ACCESS_TOKEN }}
+  BITBUCKET_WORKSPACE: ${{ vars.BITBUCKET_WORKSPACE || 'bluesilo' }}
+  BITBUCKET_REPO: ${{ vars.BITBUCKET_REPO || 'swt-fe' }}
+  BITBUCKET_REF: ${{ vars.BITBUCKET_REF || 'dev' }}
+  BITBUCKET_PIPELINE: ${{ vars.BITBUCKET_PIPELINE || 'sync-design-tokens' }}
+
 jobs:
   build-and-tag:
     if: >-
@@ -102,17 +113,11 @@ jobs:
         if: >-
           steps.prep.outputs.version != '' &&
           steps.prep.outputs.is_skill == 'false' &&
-          env.BITBUCKET_ACCESS_TOKEN != '' &&
-          vars.BITBUCKET_WORKSPACE != '' &&
-          vars.BITBUCKET_REPO != '' &&
-          vars.BITBUCKET_REF != '' &&
-          vars.BITBUCKET_PIPELINE != ''
-        env:
-          BITBUCKET_ACCESS_TOKEN: ${{ secrets.BITBUCKET_ACCESS_TOKEN }}
+          env.BITBUCKET_ACCESS_TOKEN != ''
         run: |
           PAYLOAD=$(jq -n \
-            --arg ref "${{ vars.BITBUCKET_REF }}" \
-            --arg pipe "${{ vars.BITBUCKET_PIPELINE }}" \
+            --arg ref "$BITBUCKET_REF" \
+            --arg pipe "$BITBUCKET_PIPELINE" \
             --arg token_ref "${{ steps.commit.outputs.sha }}" \
             '{
               target: {
@@ -130,7 +135,7 @@ jobs:
             -H "Authorization: Bearer $BITBUCKET_ACCESS_TOKEN" \
             -H "Content-Type: application/json" \
             -d "$PAYLOAD" \
-            "https://api.bitbucket.org/2.0/repositories/${{ vars.BITBUCKET_WORKSPACE }}/${{ vars.BITBUCKET_REPO }}/pipelines/")
+            "https://api.bitbucket.org/2.0/repositories/${BITBUCKET_WORKSPACE}/${BITBUCKET_REPO}/pipelines/")
 
           HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
           BODY=$(echo "$RESPONSE" | sed '$d')

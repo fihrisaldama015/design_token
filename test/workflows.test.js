@@ -15,8 +15,16 @@ describe("workflows", () => {
     assert.match(text, /tokens\(skill\):/);
     assert.match(text, /design-token-bot/);
     assert.match(text, /TOKEN_REF/);
+    // Only the secret is required: the Bitbucket target has SWT defaults, and the trigger step
+    // must not depend on repository variables.
+    assert.match(text, /BITBUCKET_REPO: \$\{\{ vars\.BITBUCKET_REPO \|\| 'swt-fe' \}\}/);
+    assert.doesNotMatch(text, /vars\.BITBUCKET_[A-Z]+ != ''/);
+    assert.match(text, /^env:\n(?:  .*\n)*?  BITBUCKET_ACCESS_TOKEN: \$\{\{ secrets\.BITBUCKET_ACCESS_TOKEN \}\}/m);
 
-    const scrubbed = text.replace(/\$\{\{\s*(vars|secrets)\.[A-Z0-9_]+\s*\}\}/g, "");
+    // The SWT defaults live only in `vars.X || 'default'`; anywhere else a project name is a bug.
+    const scrubbed = text
+      .replace(/\$\{\{\s*vars\.[A-Z0-9_]+\s*\|\|\s*'[^']*'\s*\}\}/g, "")
+      .replace(/\$\{\{\s*(vars|secrets)\.[A-Z0-9_]+\s*\}\}/g, "");
     assert.doesNotMatch(scrubbed, /bluesilo/i);
     assert.doesNotMatch(scrubbed, /swt-fe/i);
     assert.doesNotMatch(scrubbed, /sync-design-tokens/i);
