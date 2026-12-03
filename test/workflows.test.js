@@ -39,6 +39,12 @@ describe("workflows", () => {
     assert.equal(fs.existsSync(path.join(workflowsDir, "trigger-bitbucket-pipeline.yml")), false);
   });
 
+  it("trigger-cross-repo.yml is manual-only (workflow_dispatch, no push)", () => {
+    const text = fs.readFileSync(path.join(workflowsDir, "trigger-cross-repo.yml"), "utf8");
+    assert.match(text, /workflow_dispatch:/);
+    assert.doesNotMatch(text, /^\s*push:/m);
+  });
+
   it("notify-lark.yml is manual-only (workflow_dispatch, no push)", () => {
     const text = fs.readFileSync(path.join(workflowsDir, "notify-lark.yml"), "utf8");
     assert.match(text, /workflow_dispatch:/);

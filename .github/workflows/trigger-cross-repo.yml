@@ -1,9 +1,10 @@
 name: Sync design tokens to swt-fe-clone
 
+# Manual only. This copies the tokens straight into another GitHub repo, which the SWT
+# flow does not use (swt-fe is on Bitbucket and is reached by build-and-tag.yml). It stays
+# as an example for GitHub projects; the skill offers it when the user wants it.
 on:
-  push:
-    branches:
-      - "**"
+  workflow_dispatch:
 
 env:
   # Which branch of the destination repo receives the sync commit.
