@@ -15,6 +15,11 @@ describe("workflows", () => {
     assert.match(text, /tokens\(skill\):/);
     assert.match(text, /design-token-bot/);
     assert.match(text, /TOKEN_REF/);
+    // The consumer reads the raw URL, so the trigger waits until that URL serves the new file.
+    const waitAt = text.indexOf("Wait until the raw file shows the new commit");
+    const triggerAt = text.indexOf("Trigger consumer pipeline");
+    assert.ok(waitAt > 0 && waitAt < triggerAt, "the wait step must come before the trigger step");
+    assert.match(text, /raw\.githubusercontent\.com\/\$\{GITHUB_REPOSITORY\}\/\$\{GITHUB_REF_NAME\}\/design_token\.json/);
     // Only the secret is required: the Bitbucket target has SWT defaults, and the trigger step
     // must not depend on repository variables.
     assert.match(text, /BITBUCKET_REPO: \$\{\{ vars\.BITBUCKET_REPO \|\| 'swt-fe' \}\}/);

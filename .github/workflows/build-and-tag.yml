@@ -109,6 +109,28 @@ jobs:
             echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Wait until the raw file shows the new commit
+        if: >-
+          steps.prep.outputs.version != '' &&
+          steps.prep.outputs.is_skill == 'false' &&
+          env.BITBUCKET_ACCESS_TOKEN != ''
+        run: |
+          # The consumer pipeline downloads this exact URL. raw.githubusercontent.com keeps a
+          # branch copy for a few minutes, so a pipeline started right now could read the old
+          # file and report "No token change". Poll until the served file equals ours.
+          URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_REF_NAME}/design_token.json"
+          for i in $(seq 1 24); do
+            if curl -fsS "$URL" -o /tmp/served.json && cmp -s /tmp/served.json design_token.json; then
+              echo "Served file matches the new commit (try $i)."
+              exit 0
+            fi
+            echo "Try $i: served file is still the old copy, waiting 15s..."
+            sleep 15
+          done
+          echo "The raw URL still serves an old file after 6 minutes: $URL"
+          echo "Not starting the consumer pipeline. Run it by hand in Bitbucket once the file is updated."
+          exit 1
+
       - name: Trigger consumer pipeline
         if: >-
           steps.prep.outputs.version != '' &&
