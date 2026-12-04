@@ -244,7 +244,7 @@ enum DesignTokenColor {
     static let colorRose600 = UIColor(hex: "e11d48") // Color.rose.600
     static let colorRose700 = UIColor(hex: "be123c") // Color.rose.700
     static let colorRose800 = UIColor(hex: "9f1239") // Color.rose.800
-    static let colorRose900 = UIColor(hex: "e21bc7") // Color.rose.900
+    static let colorRose900 = UIColor(hex: "8b0836") // Color.rose.900
     static let colorRose950 = UIColor(hex: "4c0519") // Color.rose.950
     static let colorWhite = UIColor(hex: "ffffff") // Color.white
     static let colorBlack = UIColor(hex: "000000") // Color.black
@@ -259,16 +259,16 @@ enum DesignTokenColor {
     static let themeColorBackgroundDefaultInvertPressed = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "f3f4f6") : UIColor(hex: "111827") } // +Theme.color.background.default.invert.pressed
     static let themeColorBackgroundDefaultInvertFocused = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "d1d5db") : UIColor(hex: "374151") } // +Theme.color.background.default.invert.focused
     static let themeColorBackgroundDefaultInvertLoading = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "f3f4f6") : UIColor(hex: "111827") } // +Theme.color.background.default.invert.loading
-    static let themeColorBackgroundPrimaryDefault = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fda4af") : UIColor(hex: "e21bc7") } // +Theme.color.background.primary.default
+    static let themeColorBackgroundPrimaryDefault = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fda4af") : UIColor(hex: "8b0836") } // +Theme.color.background.primary.default
     static let themeColorBackgroundPrimaryHovered = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fecdd3") : UIColor(hex: "4c0519") } // +Theme.color.background.primary.hovered
     static let themeColorBackgroundPrimaryPressed = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "ffe4e6") : UIColor(hex: "4c0519") } // +Theme.color.background.primary.pressed
-    static let themeColorBackgroundPrimaryFocused = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fda4af") : UIColor(hex: "e21bc7") } // +Theme.color.background.primary.focused
+    static let themeColorBackgroundPrimaryFocused = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fda4af") : UIColor(hex: "8b0836") } // +Theme.color.background.primary.focused
     static let themeColorBackgroundPrimaryLoading = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "ffe4e6") : UIColor(hex: "4c0519") } // +Theme.color.background.primary.loading
     static let themeColorBackgroundPrimaryInvertSoft = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "4c0519") : UIColor(hex: "fff1f2") } // +Theme.color.background.primary.invert.soft
-    static let themeColorBackgroundPrimaryInvertDefault = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "e21bc7") : UIColor(hex: "ffe4e6") } // +Theme.color.background.primary.invert.default
+    static let themeColorBackgroundPrimaryInvertDefault = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "8b0836") : UIColor(hex: "ffe4e6") } // +Theme.color.background.primary.invert.default
     static let themeColorBackgroundPrimaryInvertHovered = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "9f1239") : UIColor(hex: "fecdd3") } // +Theme.color.background.primary.invert.hovered
     static let themeColorBackgroundPrimaryInvertPressed = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "be123c") : UIColor(hex: "fda4af") } // +Theme.color.background.primary.invert.pressed
-    static let themeColorBackgroundPrimaryInvertFocused = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "e21bc7") : UIColor(hex: "ffe4e6") } // +Theme.color.background.primary.invert.focused
+    static let themeColorBackgroundPrimaryInvertFocused = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "8b0836") : UIColor(hex: "ffe4e6") } // +Theme.color.background.primary.invert.focused
     static let themeColorBackgroundPrimaryInvertLoading = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "be123c") : UIColor(hex: "fda4af") } // +Theme.color.background.primary.invert.loading
     static let themeColorBackgroundMainBackground = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "030712") : UIColor(hex: "f9fafb") } // +Theme.color.background.main background
     static let themeColorBackgroundSurface = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "030712") : UIColor(hex: "ffffff") } // +Theme.color.background.surface
@@ -323,58 +323,65 @@ enum DesignTokenColor {
     static let themeColorBackgroundDangerPressed = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fee2e2") : UIColor(hex: "7f1d1d") } // +Theme.color.background.danger.pressed
     static let themeColorBackgroundDangerFocused = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fca5a5") : UIColor(hex: "b91c1c") } // +Theme.color.background.danger.focused
     static let themeColorBackgroundDangerLoading = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fee2e2") : UIColor(hex: "7f1d1d") } // +Theme.color.background.danger.loading
-    static let themeColorBackgroundOrangeInvertSoft = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "431407") : UIColor(hex: "fff7ed") } // +Theme.color.background.orange.invert.soft
-    static let themeColorBackgroundOrangeInvertDefault = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "7c2d12") : UIColor(hex: "ffedd5") } // +Theme.color.background.orange.invert.default
-    static let themeColorBackgroundOrangeInvertHovered = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "9a3412") : UIColor(hex: "fed7aa") } // +Theme.color.background.orange.invert.hovered
-    static let themeColorBackgroundOrangeInvertPressed = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "c2410c") : UIColor(hex: "fdba74") } // +Theme.color.background.orange.invert.pressed
-    static let themeColorBackgroundOrangeInvertFocused = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "7c2d12") : UIColor(hex: "ffedd5") } // +Theme.color.background.orange.invert.focused
-    static let themeColorBackgroundOrangeInvertLoading = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "c2410c") : UIColor(hex: "fdba74") } // +Theme.color.background.orange.invert.loading
-    static let themeColorBackgroundOrangeDefault = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fdba74") : UIColor(hex: "c2410c") } // +Theme.color.background.orange.default
-    static let themeColorBackgroundOrangeHovered = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fed7aa") : UIColor(hex: "9a3412") } // +Theme.color.background.orange.hovered
-    static let themeColorBackgroundOrangePressed = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "ffedd5") : UIColor(hex: "7c2d12") } // +Theme.color.background.orange.pressed
-    static let themeColorBackgroundOrangeFocused = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fdba74") : UIColor(hex: "c2410c") } // +Theme.color.background.orange.focused
-    static let themeColorBackgroundOrangeLoading = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "ffedd5") : UIColor(hex: "7c2d12") } // +Theme.color.background.orange.loading
+    static let themeColorBackgroundOrangeInvertSoft = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "451a03") : UIColor(hex: "fffbeb") } // +Theme.color.background.orange.invert.soft
+    static let themeColorBackgroundOrangeInvertDefault = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "78350f") : UIColor(hex: "fef3c7") } // +Theme.color.background.orange.invert.default
+    static let themeColorBackgroundOrangeInvertHovered = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "92400e") : UIColor(hex: "fde68a") } // +Theme.color.background.orange.invert.hovered
+    static let themeColorBackgroundOrangeInvertPressed = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "b45309") : UIColor(hex: "fcd34d") } // +Theme.color.background.orange.invert.pressed
+    static let themeColorBackgroundOrangeInvertFocused = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "78350f") : UIColor(hex: "fef3c7") } // +Theme.color.background.orange.invert.focused
+    static let themeColorBackgroundOrangeInvertLoading = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "b45309") : UIColor(hex: "fcd34d") } // +Theme.color.background.orange.invert.loading
+    static let themeColorBackgroundOrangeDefault = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fcd34d") : UIColor(hex: "b45309") } // +Theme.color.background.orange.default
+    static let themeColorBackgroundOrangeHovered = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fde68a") : UIColor(hex: "92400e") } // +Theme.color.background.orange.hovered
+    static let themeColorBackgroundOrangePressed = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fef3c7") : UIColor(hex: "78350f") } // +Theme.color.background.orange.pressed
+    static let themeColorBackgroundOrangeFocused = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fcd34d") : UIColor(hex: "b45309") } // +Theme.color.background.orange.focused
+    static let themeColorBackgroundOrangeLoading = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fef3c7") : UIColor(hex: "78350f") } // +Theme.color.background.orange.loading
+    static let themeColorBackgroundPurpleDefault = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "dab2ff") : UIColor(hex: "7e22ce") } // +Theme.color.background.purple.default
+    static let themeColorBackgroundPurpleHovered = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "e9d5ff") : UIColor(hex: "6b21a8") } // +Theme.color.background.purple.hovered
+    static let themeColorBackgroundPurplePressed = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "f3e8ff") : UIColor(hex: "581c87") } // +Theme.color.background.purple.pressed
+    static let themeColorBackgroundPurpleFocused = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "dab2ff") : UIColor(hex: "7e22ce") } // +Theme.color.background.purple.focused
+    static let themeColorBackgroundPurpleLoading = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "f3e8ff") : UIColor(hex: "581c87") } // +Theme.color.background.purple.loading
     static let themeColorBackgroundPurpleInvertSoft = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "3b0764") : UIColor(hex: "faf5ff") } // +Theme.color.background.purple.invert.soft
     static let themeColorBackgroundPurpleInvertDefault = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "581c87") : UIColor(hex: "f3e8ff") } // +Theme.color.background.purple.invert.default
     static let themeColorBackgroundPurpleInvertHovered = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "6b21a8") : UIColor(hex: "e9d5ff") } // +Theme.color.background.purple.invert.hovered
     static let themeColorBackgroundPurpleInvertPressed = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "7e22ce") : UIColor(hex: "dab2ff") } // +Theme.color.background.purple.invert.pressed
     static let themeColorBackgroundPurpleInvertFocused = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "581c87") : UIColor(hex: "f3e8ff") } // +Theme.color.background.purple.invert.focused
     static let themeColorBackgroundPurpleInvertLoading = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "7e22ce") : UIColor(hex: "dab2ff") } // +Theme.color.background.purple.invert.loading
-    static let themeColorBackgroundPurpleDefault = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "dab2ff") : UIColor(hex: "7e22ce") } // +Theme.color.background.purple.default
-    static let themeColorBackgroundPurpleHovered = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "e9d5ff") : UIColor(hex: "6b21a8") } // +Theme.color.background.purple.hovered
-    static let themeColorBackgroundPurplePressed = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "f3e8ff") : UIColor(hex: "581c87") } // +Theme.color.background.purple.pressed
-    static let themeColorBackgroundPurpleFocused = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "dab2ff") : UIColor(hex: "7e22ce") } // +Theme.color.background.purple.focused
-    static let themeColorBackgroundPurpleLoading = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "f3e8ff") : UIColor(hex: "581c87") } // +Theme.color.background.purple.loading
+    static let themeColorBackgroundTableTableHeader = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "111827") : UIColor(hex: "f3f4f6") } // +Theme.color.background.table.table-header
+    static let themeColorBackgroundTableTableSubheader = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "030712") : UIColor(hex: "f9fafb") } // +Theme.color.background.table.table-subheader
+    static let themeColorBackgroundTableTableRowDisabled = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "030712") : UIColor(hex: "f9fafb") } // +Theme.color.background.table.table-row-disabled
+    static let themeColorBackgroundTableTableAccordionSubtable = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "030712") : UIColor(hex: "f9fafb") } // +Theme.color.background.table.table-accordion subtable
     static let themeColorTextBase = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "030712") : UIColor(hex: "ffffff") } // +Theme.color.text.base
     static let themeColorTextDefault = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "ffffff") : UIColor(hex: "030712") } // +Theme.color.text.default
-    static let themeColorTextBody = UIColor(hex: "6b7280") // +Theme.color.text.body
-    static let themeColorTextPlaceholder = UIColor(hex: "6b7280") // +Theme.color.text.placeholder
-    static let themeColorTextCaption = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "9ca3af") : UIColor(hex: "4b5563") } // +Theme.color.text.caption
-    static let themeColorTextDisabled = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "4b5563") : UIColor(hex: "9ca3af") } // +Theme.color.text.disabled
-    static let themeColorTextPrimary = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "ffe4e6") : UIColor(hex: "e21bc7") } // +Theme.color.text.primary
+    static let themeColorTextBody = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "9ca3af") : UIColor(hex: "6b7280") } // +Theme.color.text.body
+    static let themeColorTextPlaceholder = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "9ca3af") : UIColor(hex: "6b7280") } // +Theme.color.text.placeholder
+    static let themeColorTextCaption = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "d1d5db") : UIColor(hex: "4b5563") } // +Theme.color.text.caption
+    static let themeColorTextDisabled = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "6b7280") : UIColor(hex: "9ca3af") } // +Theme.color.text.disabled
+    static let themeColorTextPrimary = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "ffe4e6") : UIColor(hex: "8b0836") } // +Theme.color.text.primary
     static let themeColorTextInfo = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "93c5fd") : UIColor(hex: "1d4ed8") } // +Theme.color.text.info
     static let themeColorTextSuccess = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "86efac") : UIColor(hex: "15803d") } // +Theme.color.text.success
     static let themeColorTextWarning = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fde047") : UIColor(hex: "a16207") } // +Theme.color.text.warning
     static let themeColorTextDanger = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fca5a5") : UIColor(hex: "b91c1c") } // +Theme.color.text.danger
     static let themeColorTextPurple = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "dab2ff") : UIColor(hex: "7e22ce") } // +Theme.color.text.purple
-    static let themeColorTextOrange = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fdba74") : UIColor(hex: "c2410c") } // +Theme.color.text.orange
+    static let themeColorTextOrange = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fcd34d") : UIColor(hex: "b45309") } // +Theme.color.text.orange
     static let themeColorTextLink = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "93c5fd") : UIColor(hex: "1d4ed8") } // +Theme.color.text.link
     static let themeColorTextVisited = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "dab2ff") : UIColor(hex: "7e22ce") } // +Theme.color.text.visited
     static let themeColorTextLoading = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "d1d5db") : UIColor(hex: "374151") } // +Theme.color.text.loading
+    static let themeColorTextTrueBlack = UIColor(hex: "030712") // +Theme.color.text.true black
+    static let themeColorTextTrueWhite = UIColor(hex: "ffffff") // +Theme.color.text.true white
     static let themeColorTextInvertBase = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "ffffff") : UIColor(hex: "030712") } // +Theme.color.text.invert.base
     static let themeColorTextInvertDefault = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "030712") : UIColor(hex: "ffffff") } // +Theme.color.text.invert.default
-    static let themeColorTextInvertPlaceholder = UIColor(hex: "6b7280") // +Theme.color.text.invert.placeholder
+    static let themeColorTextInvertPlaceholder = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "9ca3af") : UIColor(hex: "6b7280") } // +Theme.color.text.invert.placeholder
     static let themeColorTextInvertCaption = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "111827") : UIColor(hex: "f3f4f6") } // +Theme.color.text.invert.caption
-    static let themeColorTextInvertPrimary = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "e21bc7") : UIColor(hex: "ffe4e6") } // +Theme.color.text.invert.primary
+    static let themeColorTextInvertPrimary = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "8b0836") : UIColor(hex: "ffe4e6") } // +Theme.color.text.invert.primary
     static let themeColorTextInvertInfo = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "1e3a8a") : UIColor(hex: "dbeafe") } // +Theme.color.text.invert.info
     static let themeColorTextInvertSuccess = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "14532d") : UIColor(hex: "dcfce7") } // +Theme.color.text.invert.success
     static let themeColorTextInvertWarning = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "b45309") : UIColor(hex: "fef3c7") } // +Theme.color.text.invert.warning
     static let themeColorTextInvertDanger = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "7f1d1d") : UIColor(hex: "fee2e2") } // +Theme.color.text.invert.danger
     static let themeColorTextInvertPurple = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "581c87") : UIColor(hex: "f3e8ff") } // +Theme.color.text.invert.purple
-    static let themeColorTextInvertOrange = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "7c2d12") : UIColor(hex: "ffedd5") } // +Theme.color.text.invert.orange
+    static let themeColorTextInvertOrange = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "78350f") : UIColor(hex: "fef3c7") } // +Theme.color.text.invert.orange
     static let themeColorTextInvertLink = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "1e3a8a") : UIColor(hex: "dbeafe") } // +Theme.color.text.invert.link
     static let themeColorTextInvertVisited = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "581c87") : UIColor(hex: "f3e8ff") } // +Theme.color.text.invert.visited
     static let themeColorTextInvertLoading = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "111827") : UIColor(hex: "f3f4f6") } // +Theme.color.text.invert.loading
+    static let themeColorTextTableTableHeader = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "d1d5db") : UIColor(hex: "4b5563") } // +Theme.color.text.table.table-header
     static let themeColorBorderBase = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "030712") : UIColor(hex: "ffffff") } // +Theme.color.border.base
     static let themeColorBorderInvertBase = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "ffffff") : UIColor(hex: "030712") } // +Theme.color.border.invert.base
     static let themeColorBorderInvertDefault = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "1f2937") : UIColor(hex: "e5e7eb") } // +Theme.color.border.invert.default
@@ -384,19 +391,19 @@ enum DesignTokenColor {
     static let themeColorBorderInvertWarning = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "854d0e") : UIColor(hex: "facc15") } // +Theme.color.border.invert.warning
     static let themeColorBorderInvertDanger = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "991b1b") : UIColor(hex: "fecaca") } // +Theme.color.border.invert.danger
     static let themeColorBorderInvertPurple = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "6b21a8") : UIColor(hex: "e9d5ff") } // +Theme.color.border.invert.purple
-    static let themeColorBorderInvertOrange = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "9a3412") : UIColor(hex: "fed7aa") } // +Theme.color.border.invert.orange
+    static let themeColorBorderInvertOrange = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "92400e") : UIColor(hex: "fde68a") } // +Theme.color.border.invert.orange
     static let themeColorBorderInvertDisabled = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "d1d5db") : UIColor(hex: "374151") } // +Theme.color.border.invert.disabled
     static let themeColorBorderDefault = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "4b5563") : UIColor(hex: "9ca3af") } // +Theme.color.border.default
-    static let themeColorBorderPrimary = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "ffe4e6") : UIColor(hex: "e21bc7") } // +Theme.color.border.primary
+    static let themeColorBorderPrimary = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "ffe4e6") : UIColor(hex: "8b0836") } // +Theme.color.border.primary
     static let themeColorBorderInfo = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "93c5fd") : UIColor(hex: "1d4ed8") } // +Theme.color.border.info
     static let themeColorBorderSuccess = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "86efac") : UIColor(hex: "15803d") } // +Theme.color.border.success
     static let themeColorBorderWarning = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fde047") : UIColor(hex: "a16207") } // +Theme.color.border.warning
     static let themeColorBorderDanger = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fca5a5") : UIColor(hex: "b91c1c") } // +Theme.color.border.danger
     static let themeColorBorderPurple = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "dab2ff") : UIColor(hex: "7e22ce") } // +Theme.color.border.purple
-    static let themeColorBorderOrange = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fdba74") : UIColor(hex: "c2410c") } // +Theme.color.border.orange
+    static let themeColorBorderOrange = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "fcd34d") : UIColor(hex: "b45309") } // +Theme.color.border.orange
     static let themeColorBorderDisabled = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: "374151") : UIColor(hex: "d1d5db") } // +Theme.color.border.disabled
     static let themeColorBulletBase1 = UIColor(hex: "93c5fd") // +Theme.color.bullet.base-1
-    static let themeColorBulletBase2 = UIColor(hex: "fb923c") // +Theme.color.bullet.base-2
+    static let themeColorBulletBase2 = UIColor(hex: "fbbf24") // +Theme.color.bullet.base-2
     static let themeColorBulletBase3 = UIColor(hex: "22c55e") // +Theme.color.bullet.base-3
     static let themeColorBulletBase4 = UIColor(hex: "dab2ff") // +Theme.color.bullet.base-4
     static let themeColorBulletBase5 = UIColor(hex: "f87171") // +Theme.color.bullet.base-5
@@ -423,7 +430,7 @@ enum DesignTokenColor {
     static let brandPrimary600 = UIColor(hex: "e11d48") // .Brand.primary.600
     static let brandPrimary700 = UIColor(hex: "be123c") // .Brand.primary.700
     static let brandPrimary800 = UIColor(hex: "9f1239") // .Brand.primary.800
-    static let brandPrimary900 = UIColor(hex: "e21bc7") // .Brand.primary.900
+    static let brandPrimary900 = UIColor(hex: "8b0836") // .Brand.primary.900
     static let brandPrimary950 = UIColor(hex: "4c0519") // .Brand.primary.950
     static let brandInfo50 = UIColor(hex: "eff6ff") // .Brand.info.50
     static let brandInfo100 = UIColor(hex: "dbeafe") // .Brand.info.100
@@ -480,17 +487,17 @@ enum DesignTokenColor {
     static let brandBrand1800 = UIColor(hex: "6b21a8") // .Brand.brand-1.800
     static let brandBrand1900 = UIColor(hex: "581c87") // .Brand.brand-1.900
     static let brandBrand1950 = UIColor(hex: "3b0764") // .Brand.brand-1.950
-    static let brandBrand250 = UIColor(hex: "fff7ed") // .Brand.brand-2.50
-    static let brandBrand2100 = UIColor(hex: "ffedd5") // .Brand.brand-2.100
-    static let brandBrand2200 = UIColor(hex: "fed7aa") // .Brand.brand-2.200
-    static let brandBrand2300 = UIColor(hex: "fdba74") // .Brand.brand-2.300
-    static let brandBrand2400 = UIColor(hex: "fb923c") // .Brand.brand-2.400
-    static let brandBrand2500 = UIColor(hex: "f97316") // .Brand.brand-2.500
-    static let brandBrand2600 = UIColor(hex: "ea580c") // .Brand.brand-2.600
-    static let brandBrand2700 = UIColor(hex: "c2410c") // .Brand.brand-2.700
-    static let brandBrand2800 = UIColor(hex: "9a3412") // .Brand.brand-2.800
-    static let brandBrand2900 = UIColor(hex: "7c2d12") // .Brand.brand-2.900
-    static let brandBrand2950 = UIColor(hex: "431407") // .Brand.brand-2.950
+    static let brandBrand250 = UIColor(hex: "fffbeb") // .Brand.brand-2.50
+    static let brandBrand2100 = UIColor(hex: "fef3c7") // .Brand.brand-2.100
+    static let brandBrand2200 = UIColor(hex: "fde68a") // .Brand.brand-2.200
+    static let brandBrand2300 = UIColor(hex: "fcd34d") // .Brand.brand-2.300
+    static let brandBrand2400 = UIColor(hex: "fbbf24") // .Brand.brand-2.400
+    static let brandBrand2500 = UIColor(hex: "f59e0b") // .Brand.brand-2.500
+    static let brandBrand2600 = UIColor(hex: "d97706") // .Brand.brand-2.600
+    static let brandBrand2700 = UIColor(hex: "b45309") // .Brand.brand-2.700
+    static let brandBrand2800 = UIColor(hex: "92400e") // .Brand.brand-2.800
+    static let brandBrand2900 = UIColor(hex: "78350f") // .Brand.brand-2.900
+    static let brandBrand2950 = UIColor(hex: "451a03") // .Brand.brand-2.950
 }
 
 enum DesignTokenSpacing {
@@ -542,16 +549,17 @@ enum DesignTokenSpacing {
     static let themePageSpacingSubSection1SubSection1Radi: CGFloat = 8 // +Theme.page spacing.sub-section 1.sub-section 1-radi
     static let themePageSpacingFormTitleWithTable: CGFloat = 8 // +Theme.page spacing.Form Title with Table
     static let themePageSpacingFormSpacing: CGFloat = 4 // +Theme.page spacing.Form Spacing
-    static let themePageSpacingMultiFormSpacing: CGFloat = 16 // +Theme.page spacing.Multi Form Spacing
+    static let themePageSpacingMultiFormsSpacing: CGFloat = 20 // +Theme.page spacing.Multi Forms Spacing
+    static let themePageSpacingDrawerContentGap: CGFloat = 32 // +Theme.page spacing.Drawer Content Gap
     static let themePageSpacingSubSection2SubSection2Padding: CGFloat = 12 // +Theme.page spacing.sub-section 2.sub-section 2-padding
     static let themePageSpacingSubSection2SubSection2Gap: CGFloat = 12 // +Theme.page spacing.sub-section 2.sub-section 2-gap
     static let themePageSpacingSubSection2SubSection2GapLv2: CGFloat = 8 // +Theme.page spacing.sub-section 2.sub-section 2-gap lv2
     static let themePageSpacingSubSection2SubSection2Radi: CGFloat = 6 // +Theme.page spacing.sub-section 2.sub-section 2-radi
-    static let themeTvPageSpacingPagePagePadding: CGFloat = 16 // +Theme.tv page spacing.page.page-padding
-    static let themeTvPageSpacingPagePageGap: CGFloat = 12 // +Theme.tv page spacing.page.page-gap
     static let themeTvPageSpacingFormTitleWithTable: CGFloat = 8 // +Theme.tv page spacing.Form Title with Table
     static let themeTvPageSpacingFormSpacing: CGFloat = 4 // +Theme.tv page spacing.Form Spacing
     static let themeTvPageSpacingMultiFormSpacing: CGFloat = 16 // +Theme.tv page spacing.Multi Form Spacing
+    static let themeTvPageSpacingPagePagePadding: CGFloat = 16 // +Theme.tv page spacing.page.page-padding
+    static let themeTvPageSpacingPagePageGap: CGFloat = 12 // +Theme.tv page spacing.page.page-gap
 }
 
 enum DesignTokenSizing {
@@ -578,6 +586,7 @@ enum DesignTokenSizing {
     static let themeSizingDropdownSm: CGFloat = 224 // +Theme.sizing.dropdown sm
     static let themeSizingDropdownMd: CGFloat = 256 // +Theme.sizing.dropdown md
     static let themeSizingDropdownLg: CGFloat = 320 // +Theme.sizing.dropdown lg
+    static let themeSizingDropdownXl: CGFloat = 384 // +Theme.sizing.dropdown xl
     static let themeSizingIconCircleContainerSm: CGFloat = 36 // +Theme.sizing.icon circle-container sm
     static let themeSizingIconCircleIconSm: CGFloat = 16 // +Theme.sizing.icon circle-icon sm
     static let themeSizingIconCircleContainerMd: CGFloat = 48 // +Theme.sizing.icon circle-container md
@@ -650,13 +659,22 @@ enum DesignTokenBorder {
     static let themeBorderRadiusModal: CGFloat = 16 // +Theme.border.radius.modal
     static let themeBorderRadius3xl: CGFloat = 24 // +Theme.border.radius.❌3xl
     static let themeBorderRadiusFull: CGFloat = 9999 // +Theme.border.radius.full
-    static let themeBorderRadiusButtonSm: CGFloat = 8 // +Theme.border.radius-button.sm
-    static let themeBorderRadiusButtonMd: CGFloat = 8 // +Theme.border.radius-button.md
     static let themeBorderRadiusButtonLg: CGFloat = 8 // +Theme.border.radius-button.lg
-    static let themeBorderRadiusFormSm: CGFloat = 8 // +Theme.border.radius-form.sm
-    static let themeBorderRadiusFormMd: CGFloat = 8 // +Theme.border.radius-form.md
+    static let themeBorderRadiusButtonMd: CGFloat = 8 // +Theme.border.radius-button.md
+    static let themeBorderRadiusButtonSm: CGFloat = 8 // +Theme.border.radius-button.sm
+    static let themeBorderRadiusButtonXs: CGFloat = 6 // +Theme.border.radius-button.xs
+    static let themeBorderRadiusButton2xs: CGFloat = 4 // +Theme.border.radius-button.2xs
+    static let themeBorderRadiusButton3xs: CGFloat = 4 // +Theme.border.radius-button.3xs
+    static let themeBorderRadiusButtonRound: CGFloat = 9999 // +Theme.border.radius-button.round
     static let themeBorderRadiusFormLg: CGFloat = 8 // +Theme.border.radius-form.lg
+    static let themeBorderRadiusFormMd: CGFloat = 8 // +Theme.border.radius-form.md
+    static let themeBorderRadiusFormSm: CGFloat = 8 // +Theme.border.radius-form.sm
+    static let themeBorderRadiusFormXs: CGFloat = 6 // +Theme.border.radius-form.xs
+    static let themeBorderRadiusForm2xs: CGFloat = 4 // +Theme.border.radius-form.2xs
     static let themeBorderWidthDefault: CGFloat = 1 // +Theme.border.width.default
+    static let themeBorderWidthThick: CGFloat = 2 // +Theme.border.width.thick
+    static let themeBorderWidthHorizontalTabs: CGFloat = 2 // +Theme.border.width.horizontal tabs
+    static let themeBorderWidthVerticalIndicator: CGFloat = 4 // +Theme.border.width.vertical indicator
 }
 
 enum DesignTokenOpacity {
