@@ -109,6 +109,22 @@ jobs:
             echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Create GitHub Release
+        if: steps.prep.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${{ steps.prep.outputs.version }}"
+          gh release create "v${VERSION}" \
+            dist/css/tokens.css \
+            dist/json/tokens.json \
+            dist/ios/DesignTokens.swift \
+            "dist/android/values/colors.xml#colors.xml" \
+            "dist/android/values-night/colors.xml#colors-night.xml" \
+            dist/android/values/dimens.xml \
+            --title "v${VERSION}" \
+            --generate-notes
+
       - name: Wait until the raw file shows the new commit
         if: >-
           steps.prep.outputs.version != '' &&

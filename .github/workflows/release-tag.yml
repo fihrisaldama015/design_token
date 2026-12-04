@@ -1,0 +1,36 @@
+name: Release existing tag
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to publish as a GitHub Release (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          gh release create "$TAG" \
+            dist/css/tokens.css \
+            dist/json/tokens.json \
+            dist/ios/DesignTokens.swift \
+            "dist/android/values/colors.xml#colors.xml" \
+            "dist/android/values-night/colors.xml#colors-night.xml" \
+            dist/android/values/dimens.xml \
+            --title "$TAG" \
+            --generate-notes
