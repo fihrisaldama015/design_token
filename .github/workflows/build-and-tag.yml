@@ -115,13 +115,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION="${{ steps.prep.outputs.version }}"
-          gh release create "v${VERSION}" \
-            dist/css/tokens.css \
-            dist/json/tokens.json \
-            dist/ios/DesignTokens.swift \
-            "dist/android/values/colors.xml#colors.xml" \
-            "dist/android/values-night/colors.xml#colors-night.xml" \
-            dist/android/values/dimens.xml \
+          ASSETS=$(mktemp -d)
+          cp dist/css/tokens.css "$ASSETS/tokens.css"
+          cp dist/json/tokens.json "$ASSETS/tokens.json"
+          cp dist/ios/DesignTokens.swift "$ASSETS/DesignTokens.swift"
+          cp dist/android/values/colors.xml "$ASSETS/colors.xml"
+          cp dist/android/values-night/colors.xml "$ASSETS/colors-night.xml"
+          cp dist/android/values/dimens.xml "$ASSETS/dimens.xml"
+          gh release create "v${VERSION}" "$ASSETS"/* \
             --title "v${VERSION}" \
             --generate-notes
 
